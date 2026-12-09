@@ -22,17 +22,19 @@ jobs:
       - name: Tools
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q libsdl2-dev xvfb imagemagick
+          sudo apt-get install -y -q libsdl2-dev xvfb imagemagick libgl1-mesa-dri mesa-utils
           pip install -q platformio
       - name: Build simulator
         run: pio run -e simulator_x4_pro
       - name: Shoot
-        run: ./tools_local/inkwell/shots.sh shots
+        run: |
+          SDL_RENDER_DRIVER=opengl ONLY='sudoku weather reloj' ./tools_local/inkwell/shots.sh shots
+          mkdir -p shots/sw && SDL_RENDER_DRIVER=software ONLY='sudoku weather reloj' ./tools_local/inkwell/shots.sh shots/sw
       - name: Convert
-        run: cd shots && for f in *.bmp; do convert "$f" "${f%.bmp}.png" && rm "$f"; done; ls
+        run: cd shots && for f in $(find . -name '*.bmp'); do convert "$f" "${f%.bmp}.png" && rm "$f"; done; ls
       - name: Publish to a branch
         run: |
-          mkdir /tmp/out && cp shots/*.png shots/*.log /tmp/out/
+          mkdir /tmp/out && cp -r shots/* /tmp/out/
           cd /tmp/out
           git init -q -b inkwell-shots-out
           git -c user.name=shots -c user.email=shots@localhost add -A

@@ -9,6 +9,7 @@ export CROSSPOINT_SIM_HIDDEN=1
 UP="SWIPE:240,650,240,150,300"
 LEFT="SWIPE:420,400,60,400,300"
 shoot() {
+  if [ -n "${ONLY:-}" ] && ! [[ " $ONLY " == *" $1 "* ]]; then return; fi
   local name="$1" title="$2" wait="$3" extra="${4:-}"
   local sd="$PWD/sd_$name"; rm -rf "$sd"; mkdir -p "$sd/books" "$sd/.crosspoint"
   local input="" shots="$wait:$PWD/$OUT/$name.bmp" t=$wait i=1
