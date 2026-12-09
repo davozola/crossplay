@@ -6,7 +6,7 @@ on:
     branches: [build/inkwell-shots]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   shots:
@@ -30,7 +30,11 @@ jobs:
         run: ./tools_local/inkwell/shots.sh shots
       - name: Convert
         run: cd shots && for f in *.bmp; do convert "$f" "${f%.bmp}.png" && rm "$f"; done; ls
-      - uses: actions/upload-artifact@v4
-        with:
-          name: inkwell-shots
-          path: shots/
+      - name: Publish to a branch
+        run: |
+          mkdir /tmp/out && cp shots/*.png shots/*.log /tmp/out/
+          cd /tmp/out
+          git init -q -b inkwell-shots-out
+          git -c user.name=shots -c user.email=shots@localhost add -A
+          git -c user.name=shots -c user.email=shots@localhost commit -qm "shots"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" inkwell-shots-out
