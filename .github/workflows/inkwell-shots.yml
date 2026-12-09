@@ -27,9 +27,7 @@ jobs:
       - name: Build simulator
         run: pio run -e simulator_x4_pro
       - name: Shoot
-        run: |
-          SDL_RENDER_DRIVER=opengl ONLY='sudoku weather reloj' ./tools_local/inkwell/shots.sh shots
-          mkdir -p shots/sw && SDL_RENDER_DRIVER=software ONLY='sudoku weather reloj' ./tools_local/inkwell/shots.sh shots/sw
+        run: SDL_RENDER_DRIVER=software ./tools_local/inkwell/shots.sh shots
       - name: Convert
         run: cd shots && for f in $(find . -name '*.bmp'); do convert "$f" "${f%.bmp}.png" && rm "$f"; done; ls
       - name: Publish to a branch
