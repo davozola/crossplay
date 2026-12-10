@@ -1,3 +1,10 @@
+> [!IMPORTANT]
+> **This repository is archived. The project continues as [Inkwell](https://github.com/davozola/Inkwell).**
+> Inkwell is firmware for the Seeed reTerminal Sticky with the reader, the apps and the games that lived here,
+> now in English and Spanish. Download it from the [Inkwell releases](https://github.com/davozola/Inkwell/releases/latest).
+>
+> **Este repositorio está archivado. El proyecto sigue en [Inkwell](https://github.com/davozola/Inkwell).**
+
 <h1 align="center">
   <img src="site/assets/logo.svg#gh-light-mode-only" width="72" alt="CrossPlay"><img src="site/assets/logo-dark.svg#gh-dark-mode-only" width="72" alt="CrossPlay"><br>
   CrossPlay · fork de davozola
