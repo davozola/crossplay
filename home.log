@@ -1,0 +1,23 @@
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [MAIN] Device: xteink_x4_pro
+[0] [INF] [DEVREPORT] on; device 89d16028..; nothing pending
+[0] [DBG] [UI] Using Lyra theme
+[0] [INF] [CLK] RTC clock read: 2026-12-09 23:57
+[SIM] Frontlight: off, brightness=60%, warmth=50%
+[0] [DBG] [LIGHT] Wake policy: boot=0 ui=1 light=0 (saved on=0 restore=1)
+[0] [DBG] [MAIN] Starting CrossPlay version dev-simulator
+[637] [DBG] [MAIN] Display initialized
+[SIM] open failed: /home/runner/work/crossplay/crossplay/sd_home/.fonts (flags=0x0 errno=2 No such file or directory)
+[637] [DBG] [SDREG] Fonts directory not found: /.fonts
+[SIM] open failed: /home/runner/work/crossplay/crossplay/sd_home/fonts (flags=0x0 errno=2 No such file or directory)
+[637] [DBG] [SDREG] Fonts directory not found: /fonts
+[637] [DBG] [SDREG] Discovery complete: 0 families
+[637] [DBG] [SDFS] SD font system ready (0 families discovered)
+[637] [DBG] [MAIN] Fonts setup
+[637] [DBG] [ACT] Entering activity: Boot
+[637] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[864] [DBG] [ACT] Exiting activity: Boot
+[864] [DBG] [ACT] Entering activity: Home
+[864] [DBG] [GFX] Time = 0 ms from clearScreen to displayBuffer
+[865] [INF] [STACK] Home left 2048 bytes free of 16384
+[SIM] Saved screenshot: /home/runner/work/crossplay/crossplay/shots/home.bmp
